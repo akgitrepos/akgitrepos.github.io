@@ -6,8 +6,7 @@
   let saved;
   try { saved = localStorage.getItem(key); } catch {}
   const query = new URL(location.href).searchParams.get('theme');
-  const initial = valid(query) ? query : valid(saved) ? saved :
-    window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  const initial = valid(query) ? query : valid(saved) ? saved : 'dark';
 
   function applyTheme(theme) {
     root.dataset.theme = theme;
